@@ -1,0 +1,44 @@
+{
+  "version": "1.1.0",
+  "strategy_id": "recipe-stop-loss",
+  "initial_principal_usd": 100,
+  "root_node_id": "act_entry",
+  "nodes": [
+    {
+      "node_id": "act_entry",
+      "type": "ACTION",
+      "level": 0,
+      "action": {
+        "action_type": "BUY_MARKET_OUTCOME",
+        "allocation_pct": 100,
+        "target": {
+          "venue": "POLYMARKET",
+          "market": { "market_id": "REPLACE_MARKET_ID", "outcome_token": "YES", "token_id": "REPLACE_TOKEN_ID" }
+        }
+      }
+    },
+    {
+      "node_id": "cond_stop",
+      "type": "CONDITION",
+      "level": 1,
+      "condition": {
+        "watch": { "venue": "POLYMARKET", "market_id": "REPLACE_MARKET_ID", "outcome_token": "YES", "token_id": "REPLACE_TOKEN_ID" },
+        "signal": "ROI_PCT",
+        "trigger": "CROSS_BELOW",
+        "threshold": -8
+      }
+    },
+    {
+      "node_id": "act_exit",
+      "type": "ACTION",
+      "level": 1,
+      "action": { "action_type": "MOVE_TO_WALLET", "allocation_pct": 100, "target": {} }
+    }
+  ],
+  "edges": [
+    { "edge_id": "e1", "from_node_id": "act_entry", "to_node_id": "cond_stop" }
+  ],
+  "decision_groups": [
+    { "group_id": "g1", "condition_node_id": "cond_stop", "action_node_ids": ["act_exit"], "level": 1, "mode": "SINGLE" }
+  ]
+}

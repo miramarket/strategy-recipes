@@ -1,0 +1,53 @@
+{
+  "version": "1.1.0",
+  "strategy_id": "recipe-conditional-buy",
+  "initial_principal_usd": 100,
+  "root_node_id": "cond_gate",
+  "nodes": [
+    {
+      "node_id": "cond_gate",
+      "type": "CONDITION",
+      "level": 0,
+      "condition": {
+        "watch": {
+          "venue": "POLYMARKET",
+          "market_id": "REPLACE_WATCH_MARKET_ID",
+          "outcome_token": "YES",
+          "token_id": "REPLACE_WATCH_TOKEN_ID"
+        },
+        "signal": "IMPLIED_PROBABILITY",
+        "trigger": "CROSS_BELOW",
+        "threshold": 0.42
+      }
+    },
+    {
+      "node_id": "act_buy",
+      "type": "ACTION",
+      "level": 0,
+      "action": {
+        "action_type": "BUY_MARKET_OUTCOME",
+        "allocation_pct": 100,
+        "target": {
+          "venue": "POLYMARKET",
+          "market": {
+            "market_id": "REPLACE_BUY_MARKET_ID",
+            "outcome_token": "YES",
+            "token_id": "REPLACE_TOKEN_ID"
+          }
+        }
+      }
+    }
+  ],
+  "edges": [],
+  "decision_groups": [
+    {
+      "group_id": "g1",
+      "condition_node_id": "cond_gate",
+      "action_node_ids": [
+        "act_buy"
+      ],
+      "level": 0,
+      "mode": "SINGLE"
+    }
+  ]
+}
