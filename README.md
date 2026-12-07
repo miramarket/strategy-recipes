@@ -31,6 +31,7 @@ still open — `preview` and `markets show` are what tell you that.
 | [`stop-loss-polymarket`](recipes/stop-loss-polymarket) | Buys YES, exits the whole position if the return on it falls to −8% | [How to set a stop loss on Polymarket](https://www.miramarket.org/polymarket-stop-loss) |
 | [`conditional-buy-on-odds`](recipes/conditional-buy-on-odds) | Buys only when a market's implied probability crosses below 42% | [Polymarket conditional orders](https://www.miramarket.org/polymarket-conditional-orders) |
 | [`take-profit-ladder`](recipes/take-profit-ladder) | Sells half at 65¢, holds the rest, sells it at 80¢ | [Polymarket conditional orders](https://www.miramarket.org/polymarket-conditional-orders) |
+| [`cross-venue-hedge`](recipes/cross-venue-hedge) | When the odds cross below 55%, open a 70/30 split: the YES position plus a 1x BTC short | [Hedge a Polymarket position with Hyperliquid perps](https://www.miramarket.org/hedge-polymarket-with-hyperliquid) |
 
 Two rules decide most of the shape, and both are in the
 [strategy authoring guide](https://docs.miramarket.org/agent-strategy-guide.md):
